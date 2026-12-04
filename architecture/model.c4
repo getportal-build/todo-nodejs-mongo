@@ -7,6 +7,7 @@ model {
     web = service 'web' {  // infra/main.bicep:48
       technology 'TypeScript'
       metadata {
+        never_calls 'cosmos' // from the project's docs (portal #468)
         code 'src/web/**'
         resource 'web'
       }
@@ -21,6 +22,7 @@ model {
     cosmos = datastore 'cosmos' {  // infra/main.bicep:116
       technology 'Cosmos DB'
       metadata {
+        only_writes_from 'api' // from the project's docs (portal #468)
         resource 'cosmos'
       }
     }
